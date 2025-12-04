@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AliShop | نمونه کار طراحی فروشگاهی - علیرضا میرزایی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-color: #8b5cf6;
+            --dark-color: #1a202c;
+        }
+        
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: center;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--accent-color);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        .gradient-btn {
+            background: var(--primary-gradient);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-btn:hover {
+            background: var(--secondary-gradient);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stagger-animation > * {
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+        
+        .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .demo-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+        }
+        
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* مهارت‌ها انیمیشن */
+        .skill-progress {
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .skill-progress-fill.active {
+            width: var(--skill-width);
+        }
+        
+        /* افکت‌های ویژه */
+        .pulse-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #8b5cf6;
+            animation: pulse-ring 2s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        .rotate-3d {
+            animation: rotate3d 20s infinite linear;
+        }
+        
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        
+        @keyframes shake {
+            10%, 90% { transform: translateX(-1px); }
+            20%, 80% { transform: translateX(2px); }
+            30%, 50%, 70% { transform: translateX(-3px); }
+            40%, 60% { transform: translateX(3px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center">
+        <div class="loader mb-6"></div>
+        <div class="typewriter text-2xl font-bold gradient-text">AliShop در حال بارگذاری...</div>
+        
+        <!-- Lottie Animation -->
+        <div class="w-64 h-64 mt-8">
+            <lottie-player 
+                src="https://assets5.lottiefiles.com/packages/lf20_kmj1z5qk.json" 
+                background="transparent" 
+                speed="1" 
+                loop 
+                autoplay>
+            </lottie-player>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 py-4 px-6 glass-effect">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-bold gradient-text">AliShop</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                <a href="#home" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">خانه</a>
+                <a href="#features" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">ویژگی‌ها</a>
+                <a href="#products" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">نمونه محصولات</a>
+                <a href="#skills" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">مهارت‌های سایت</a>
+                <a href="#contact" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">تماس</a>
+                <a href="#contact" class="gradient-btn text-white px-6 py-2 rounded-full font-medium">درخواست طراحی</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="md:hidden text-2xl text-gray-700">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-white shadow-lg py-4 px-6 hidden">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-gray-700 hover:text-purple-600 font-medium py-2">خانه</a>
+                <a href="#features" class="text-gray-700 hover:text-purple-600 font-medium py-2">ویژگی‌ها</a>
+                <a href="#products" class="text-gray-700 hover:text-purple-600 font-medium py-2">نمونه محصولات</a>
+                <a href="#skills" class="text-gray-700 hover:text-purple-600 font-medium py-2">مهارت‌های سایت</a>
+                <a href="#contact" class="text-gray-700 hover:text-purple-600 font-medium py-2">تماس</a>
+                <a href="#contact" class="gradient-btn text-white px-6 py-2 rounded-full font-medium text-center mt-4">درخواست طراحی</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative pt-20 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse animation-delay-2000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 py-20 z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <!-- Hero Content -->
+                <div class="lg:w-1/2 mb-12 lg:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        <span class="gradient-text">نمونه کار حرفه‌ای</span><br>
+                        <span class="text-gray-800">طراحی فروشگاه آنلاین</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        این سایت <span class="font-bold text-purple-600">نمونه کار</span> من به عنوان طراح سایت است. 
+                        تمامی بخش‌ها و محصولات نمایشی هستند و برای نشان دادن 
+                        <span class="font-bold">توانایی‌های طراحی، گرافیک و انیمیشن</span> ساخته شده‌اند.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products" class="gradient-btn text-white px-8 py-3 rounded-full font-medium text-lg">
+                            مشاهده نمونه‌ها
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                        <a href="#skills" class="border-2 border-purple-500 text-purple-600 px-8 py-3 rounded-full font-medium text-lg hover:bg-purple-50 transition-colors">
+                            مهارت‌های سایت
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex flex-wrap gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text mb-2">۱۰۰+</div>
+                            <div class="text-gray-600">انیمیشن حرفه‌ای</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text mb-2">۰.۵s</div>
+                            <div class="text-gray-600">سرعت بارگذاری</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text mb-2">۱۰۰%</div>
+                            <div class="text-gray-600">واکنش‌گرا</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Animation -->
+                <div class="lg:w-1/2 relative" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="floating">
+                        <!-- 3D Animation -->
+                        <div class="relative w-full max-w-md mx-auto">
+                            <div class="absolute -top-10 -right-10 w-72 h-72 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full mix-blend-multiply filter blur-2xl opacity-70"></div>
+                            
+                            <!-- Animated Cube -->
+                            <div class="relative rotate-3d">
+                                <div class="w-64 h-64 mx-auto relative">
+                                    <!-- Cube Front -->
+                                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-2xl">
+                                        <div class="text-white text-center">
+                                            <i class="fas fa-store text-6xl mb-4"></i>
+                                            <div class="text-2xl font-bold">AliShop</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Cube Side -->
+                                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl transform translate-x-12 translate-z-40 opacity-80"></div>
+                                    
+                                    <!-- Cube Top -->
+                                    <div class="absolute inset-0 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl transform -translate-y-12 translate-z-40 opacity-60"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating Elements -->
+                            <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-white rounded-2xl shadow-xl flex items-center justify-center floating" style="animation-delay: 1s;">
+                                <div class="text-3xl text-purple-500">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="absolute -top-6 -right-6 w-20 h-20 bg-white rounded-2xl shadow-xl flex items-center justify-center floating" style="animation-delay: 2s;">
+                                <div class="text-3xl text-pink-500">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <a href="#features" class="flex flex-col items-center text-gray-500 hover:text-purple-600 transition-colors">
+                <span class="mb-2">بعدی</span>
+                <div class="w-6 h-10 border-2 border-gray-300 rounded-full flex justify-center">
+                    <div class="w-1 h-3 bg-gray-400 rounded-full mt-2 animate-bounce"></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gradient-to-b from-white to-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">ویژگی‌های <span class="gradient-text">طراحی حرفه‌ای</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    این طراحی نمونه‌ای از توانایی من در ایجاد فروشگاه‌های آنلاین با بالاترین استانداردها است
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-animation">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 product-card" data-aos="zoom-in">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-bolt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">سریع و بهینه</h3>
+                    <p class="text-gray-600 text-center">
+                        بارگذاری زیر ۰.۵ ثانیه با بهینه‌سازی تصاویر، کش‌ینگ و کدنویسی تمیز
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 product-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-mobile-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">واکنش‌گرا</h3>
+                    <p class="text-gray-600 text-center">
+                        نمایش عالی در تمام دستگاه‌ها از موبایل تا دسکتاپ با UI سازگار
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 product-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-r from-green-500 to-teal-500 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-paint-brush text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">گرافیک بالا</h3>
+                    <p class="text-gray-600 text-center">
+                        استفاده از انیمیشن‌های حرفه‌ای، گرادیانت‌های مدرن و المان‌های بصری جذاب
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 product-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-shopping-cart text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">تجربه کاربری</h3>
+                    <p class="text-gray-600 text-center">
+                        رابط کاربری intuitive با فرآیند خرید ساده و لذت‌بخش برای مشتری
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Showcase -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">نمونه <span class="gradient-text">محصولات طراحی‌شده</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    نمایشی از توانایی طراحی کارت محصول، گالری‌ها و صفحات محصول با بالاترین کیفیت
+                </p>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Product 1 - هدفون -->
+                <div class="bg-white rounded-3xl overflow-hidden product-card group relative border border-gray-200" data-aos="fade-up">
+                    <div class="demo-badge">نمونه کار</div>
+                    
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="هدفون حرفه‌ای" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">هدفون حرفه‌ای Sony</h3>
+                                <p class="text-gray-500 text-sm">حذف نویز فعال، باتری 30 ساعته</p>
+                            </div>
+                            <div class="text-2xl font-bold text-purple-600">۴,۲۹۰,۰۰۰ <span class="text-sm">تومان</span></div>
+                        </div>
+                        
+                        <div class="flex items-center mb-6">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="mr-2 text-gray-500">(۱۲۴ نظر)</span>
+                        </div>
+                        
+                        <button class="w-full gradient-btn text-white py-3 rounded-xl font-medium add-to-cart-btn">
+                            افزودن به سبد خرید
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- توضیح نمونه کار -->
+                    <div class="absolute top-4 left-4 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center cursor-pointer info-tooltip" data-info="این یک نمونه کار طراحی کارت محصول است. نمایش قیمت، امتیاز و دکمه‌های تعاملی">
+                        <i class="fas fa-info text-blue-600"></i>
+                    </div>
+                </div>
+                
+                <!-- Product 2 - ساعت هوشمند -->
+                <div class="bg-white rounded-3xl overflow-hidden product-card group relative border border-gray-200" data-aos="fade-up" data-aos-delay="100">
+                    <div class="demo-badge">نمونه کار</div>
+                    
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="ساعت هوشمند" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">ساعت هوشمند اپل</h3>
+                                <p class="text-gray-500 text-sm">مانیتور سلامت، ضد آب، GPS</p>
+                            </div>
+                            <div class="text-2xl font-bold text-purple-600">۱۸,۹۰۰,۰۰۰ <span class="text-sm">تومان</span></div>
+                        </div>
+                        
+                        <div class="flex items-center mb-6">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="mr-2 text-gray-500">(۸۹ نظر)</span>
+                        </div>
+                        
+                        <button class="w-full gradient-btn text-white py-3 rounded-xl font-medium add-to-cart-btn">
+                            افزودن به سبد خرید
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- توضیح نمونه کار -->
+                    <div class="absolute top-4 left-4 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center cursor-pointer info-tooltip" data-info="نمونه طراحی کارت محصول با افکت hover و transition">
+                        <i class="fas fa-info text-blue-600"></i>
+                    </div>
+                </div>
+                
+                <!-- Product 3 - گوشی موبایل -->
+                <div class="bg-white rounded-3xl overflow-hidden product-card group relative border border-gray-200" data-aos="fade-up" data-aos-delay="200">
+                    <div class="demo-badge">نمونه کار</div>
+                    
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="گوشی موبایل" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">گوشی سامسونگ</h3>
+                                <p class="text-gray-500 text-sm">دوربین ۲۰۰ مگاپیکسل، قلم S-Pen</p>
+                            </div>
+                            <div class="text-2xl font-bold text-purple-600">۴۹,۹۰۰,۰۰۰ <span class="text-sm">تومان</span></div>
+                        </div>
+                        
+                        <div class="flex items-center mb-6">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="mr-2 text-gray-500">(۲۳۴ نظر)</span>
+                        </div>
+                        
+                        <button class="w-full gradient-btn text-white py-3 rounded-xl font-medium add-to-cart-btn">
+                            افزودن به سبد خرید
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- توضیح نمونه کار -->
+                    <div class="absolute top-4 left-4 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center cursor-pointer info-tooltip" data-info="نمونه طراحی دکمه‌های تعاملی با انیمیشن و feedback">
+                        <i class="fas fa-info text-blue-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- توضیحات نمونه کار -->
+            <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-3xl p-8 mb-12" data-aos="zoom-in">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3 mb-6 md:mb-0">
+                        <h3 class="text-2xl font-bold mb-4"><span class="gradient-text">توجه:</span> این یک سایت نمونه کار است</h3>
+                        <p class="text-gray-700 mb-4">
+                            تمامی محصولات نمایشی در این صفحه <span class="font-bold text-purple-600">نمونه کار طراحی</span> هستند و برای فروش واقعی نیستند.
+                            هدف از ایجاد این بخش نمایش توانایی در طراحی کارت محصول، گالری تصاویر، سیستم امتیازدهی و 
+                            دکمه‌های تعاملی می‌باشد.
+                        </p>
+                        <div class="flex items-center text-purple-600 font-medium">
+                            <i class="fas fa-lightbulb ml-2"></i>
+                            <span>کلیک بر روی دکمه‌ها برای مشاهده انیمیشن‌های طراحی‌شده</span>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/3 flex justify-center">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center relative">
+                            <div class="pulse-ring"></div>
+                            <i class="fas fa-paint-brush text-5xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مهارت‌ها و توانایی‌های سایت -->
+    <section id="skills" class="py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">مهارت‌های <span class="gradient-text">طراحی سایت</span></h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    در این بخش می‌توانید توانایی‌ها و انیمیشن‌های طراحی‌شده در سایت را مشاهده و تست کنید
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <!-- مهارت‌های فنی -->
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-8">مهارت‌های فنی <span class="gradient-text">پیاده‌سازی شده</span></h3>
+                    
+                    <div class="space-y-8">
+                        <!-- مهارت ۱ -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">انیمیشن‌های حرفه‌ای</span>
+                                <span class="text-purple-300">۹۵%</span>
+                            </div>
+                            <div class="skill-progress">
+                                <div class="skill-progress-fill" style="--skill-width: 95%"></div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-2">انیمیشن‌های hover، scroll، loading و تعاملی</p>
+                        </div>
+                        
+                        <!-- مهارت ۲ -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">طراحی واکنش‌گرا</span>
+                                <span class="text-purple-300">۱۰۰%</span>
+                            </div>
+                            <div class="skill-progress">
+                                <div class="skill-progress-fill" style="--skill-width: 100%"></div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-2">سازگاری کامل با موبایل، تبلت و دسکتاپ</p>
+                        </div>
+                        
+                        <!-- مهارت ۳ -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">سرعت بارگذاری</span>
+                                <span class="text-purple-300">۹۸%</span>
+                            </div>
+                            <div class="skill-progress">
+                                <div class="skill-progress-fill" style="--skill-width: 98%"></div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-2">بهینه‌سازی تصاویر، کدنویسی و کش‌ینگ</p>
+                        </div>
+                        
+                        <!-- مهارت ۴ -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">تجربه کاربری</span>
+                                <span class="text-purple-300">۹۲%</span>
+                            </div>
+                            <div class="skill-progress">
+                                <div class="skill-progress-fill" style="--skill-width: 92%"></div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-2">طراحی intuitive با ناوبری آسان و دسترسی‌پذیری</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- دمو انیمیشن‌ها -->
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-8">آزمایش <span class="gradient-text">انیمیشن‌ها</span></h3>
+                    
+                    <div class="bg-gray-800 rounded-3xl p-8">
+                        <div class="text-center mb-8">
+                            <h4 class="text-xl font-bold mb-2">انیمیشن‌های تعاملی</h4>
+                            <p class="text-gray-300">روی دکمه‌ها کلیک کنید تا انیمیشن‌های مختلف را ببینید</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <button id="skill-btn-1" class="px-4 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl transition-colors skill-demo-btn">
+                                <i class="fas fa-sparkles mr-2"></i>شناور شدن
+                            </button>
+                            <button id="skill-btn-2" class="px-4 py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-xl transition-colors skill-demo-btn">
+                                <i class="fas fa-magic mr-2"></i>بزرگ شدن
+                            </button>
+                            <button id="skill-btn-3" class="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors skill-demo-btn">
+                                <i class="fas fa-star mr-2"></i>چرخش ۳D
+                            </button>
+                            <button id="skill-btn-4" class="px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl transition-colors skill-demo-btn">
+                                <i class="fas fa-shake mr-2"></i>لرزش
+                            </button>
+                        </div>
+                        
+                        <!-- ناحیه نمایش انیمیشن -->
+                        <div class="mt-8">
+                            <div class="text-center mb-4">
+                                <h5 class="font-bold text-lg">نمایش انیمیشن</h5>
+                                <p class="text-gray-400 text-sm">انیمیشن انتخاب‌شده در اینجا نمایش داده می‌شود</p>
+                            </div>
+                            
+                            <div id="animation-display" class="h-64 rounded-2xl bg-gray-900 flex items-center justify-center">
+                                <div id="demo-object" class="w-24 h-24 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                                    <i class="fas fa-cube text-3xl text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- نمایش ویژگی‌های پیشرفته -->
+            <div class="bg-gradient-to-r from-purple-900 to-gray-900 rounded-3xl p-8 md:p-12" data-aos="zoom-in">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 mb-8 lg:mb-0">
+                        <h3 class="text-2xl font-bold mb-6">ویژگی‌های <span class="gradient-text">پیشرفته</span> پیاده‌سازی شده</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Preloader انیمیشنی</h4>
+                                    <p class="text-gray-300">صفحه بارگذاری جذاب با انیمیشن Lottie</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-full bg-pink-600 flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">منوی شیشه‌ای (Glassmorphism)</h4>
+                                    <p class="text-gray-300">هدر با افکت شیشه‌ای و backdrop-filter</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">انیمیشن‌های اسکرول (AOS)</h4>
+                                    <p class="text-gray-300">افزودن انیمیشن هنگام اسکرول صفحات</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">دکمه‌های تعاملی</h4>
+                                    <p class="text-gray-300">hover effects، transitions و micro-interactions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2">
+                        <!-- Lottie Animation -->
+                        <div class="rounded-3xl overflow-hidden">
+                            <lottie-player 
+                                src="https://assets10.lottiefiles.com/packages/lf20_x1gjdldj.json" 
+                                background="transparent" 
+                                speed="1" 
+                                loop 
+                                autoplay>
+                            </lottie-player>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">تماس با <span class="gradient-text">علیرضا میرزایی</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    برای سفارش طراحی سایت فروشگاهی حرفه‌ای با ویژگی‌های مشابه این نمونه کار، با من در ارتباط باشید
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto" data-aos="zoom-in">
+                <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-3xl p-8 md:p-12 border border-purple-100">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Contact Info -->
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">اطلاعات <span class="gradient-text">تماس</span></h3>
+                            
+                            <div class="space-y-6 mb-8">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center mr-4">
+                                        <i class="fas fa-user text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold">علیرضا میرزایی</div>
+                                        <div class="text-gray-600">طراح و توسعه‌دهنده وب</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-teal-500 flex items-center justify-center mr-4">
+                                        <i class="fas fa-phone text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold">شماره تماس</div>
+                                        <div class="text-gray-700 text-lg font-medium">۰۹۹۶۶۸۶۹۱۳۰</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mr-4">
+                                        <i class="fab fa-telegram text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold">تلگرام</div>
+                                        <div class="text-gray-700">@AlirezaSting</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-4 space-x-reverse">
+                                <a href="https://t.me/AlirezaSting" target="_blank" class="w-12 h-12 rounded-full bg-blue-500 hover:bg-blue-600 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fab fa-telegram text-xl"></i>
+                                </a>
+                                <a href="https://wa.me/989966869130" target="_blank" class="w-12 h-12 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fab fa-whatsapp text-xl"></i>
+                                </a>
+                                <a href="https://instagram.com/AlirezaSting" target="_blank" class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fab fa-instagram text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Form -->
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">ارسال <span class="gradient-text">پیام</span></h3>
+                            
+                            <form id="contact-form" class="space-y-4">
+                                <div>
+                                    <input type="text" 
+                                           placeholder="نام شما" 
+                                           class="w-full bg-white border border-gray-300 rounded-xl py-3 px-4 focus:outline-none focus:border-purple-500">
+                                </div>
+                                
+                                <div>
+                                    <input type="email" 
+                                           placeholder="ایمیل شما" 
+                                           class="w-full bg-white border border-gray-300 rounded-xl py-3 px-4 focus:outline-none focus:border-purple-500">
+                                </div>
+                                
+                                <div>
+                                    <input type="text" 
+                                           placeholder="موضوع" 
+                                           class="w-full bg-white border border-gray-300 rounded-xl py-3 px-4 focus:outline-none focus:border-purple-500">
+                                </div>
+                                
+                                <div>
+                                    <textarea rows="4" 
+                                              placeholder="پیام شما..." 
+                                              class="w-full bg-white border border-gray-300 rounded-xl py-3 px-4 focus:outline-none focus:border-purple-500"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full gradient-btn text-white py-3 rounded-xl font-medium text-lg">
+                                    ارسال پیام
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-3xl font-bold gradient-text mb-4 block">AliShop</a>
+                    <p class="text-gray-400">نمونه‌کار طراحی فروشگاه آنلاین حرفه‌ای</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="flex justify-center space-x-4 space-x-reverse mb-4">
+                        <a href="#home" class="hover:text-white transition-colors">خانه</a>
+                        <a href="#features" class="hover:text-white transition-colors">ویژگی‌ها</a>
+                        <a href="#products" class="hover:text-white transition-colors">نمونه محصولات</a>
+                        <a href="#skills" class="hover:text-white transition-colors">مهارت‌های سایت</a>
+                        <a href="#contact" class="hover:text-white transition-colors">تماس</a>
+                    </div>
+                    <p class="text-gray-400">© ۱۴۰۳ - طراحی شده توسط علیرضا میرزایی</p>
+                </div>
+            </div>
+            
+            <!-- Quick Contact -->
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="flex items-center">
+                        <i class="fas fa-user ml-2"></i>
+                        <span>علیرضا میرزایی</span>
+                    </span>
+                    <span class="text-gray-600">|</span>
+                    <a href="tel:09966869130" class="flex items-center hover:text-white transition-colors">
+                        <i class="fas fa-phone ml-2"></i>
+                        <span>۰۹۹۶۶۸۶۹۱۳۰</span>
+                    </a>
+                    <span class="text-gray-600">|</span>
+                    <a href="https://t.me/AlirezaSting" target="_blank" class="flex items-center hover:text-white transition-colors">
+                        <i class="fab fa-telegram ml-2"></i>
+                        <span>@AlirezaSting</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-8 left-8 w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full shadow-lg flex items-center justify-center hover:shadow-xl transition-all hidden z-30">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Tooltip Container -->
+    <div id="tooltip-container" class="fixed z-50 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg max-w-xs hidden">
+        <div id="tooltip-content"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('preloader').style.display = 'none';
+                    
+                    // Activate skill progress bars after page load
+                    document.querySelectorAll('.skill-progress-fill').forEach(bar => {
+                        bar.classList.add('active');
+                    });
+                }, 500);
+            }, 1500);
+        });
+        
+        // Mobile Menu Toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('hidden');
+            } else {
+                backToTopBtn.classList.add('hidden');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Interactive Animation Buttons for Skills Section
+        const demoObject = document.getElementById('demo-object');
+        
+        // شناور شدن
+        document.getElementById('skill-btn-1').addEventListener('click', function() {
+            resetAnimation();
+            demoObject.style.animation = 'floating 2s ease-in-out infinite';
+            showSkillNotification('انیمیشن شناور شدن فعال شد');
+            this.classList.add('ring-2', 'ring-purple-300');
+            setTimeout(() => this.classList.remove('ring-2', 'ring-purple-300'), 2000);
+        });
+        
+        // بزرگ شدن
+        document.getElementById('skill-btn-2').addEventListener('click', function() {
+            resetAnimation();
+            demoObject.classList.add('bounce-in');
+            showSkillNotification('انیمیشن بزرگ شدن فعال شد');
+            this.classList.add('ring-2', 'ring-pink-300');
+            setTimeout(() => {
+                demoObject.classList.remove('bounce-in');
+                this.classList.remove('ring-2', 'ring-pink-300');
+            }, 1000);
+        });
+        
+        // چرخش 3D
+        document.getElementById('skill-btn-3').addEventListener('click', function() {
+            resetAnimation();
+            demoObject.style.animation = 'rotate3d 5s infinite linear';
+            showSkillNotification('انیمیشن چرخش سه بعدی فعال شد');
+            this.classList.add('ring-2', 'ring-blue-300');
+            setTimeout(() => this.classList.remove('ring-2', 'ring-blue-300'), 2000);
+        });
+        
+        // لرزش
+        document.getElementById('skill-btn-4').addEventListener('click', function() {
+            resetAnimation();
+            demoObject.classList.add('shake');
+            showSkillNotification('انیمیشن لرزش فعال شد');
+            this.classList.add('ring-2', 'ring-green-300');
+            setTimeout(() => {
+                demoObject.classList.remove('shake');
+                this.classList.remove('ring-2', 'ring-green-300');
+            }, 500);
+        });
+        
+        function resetAnimation() {
+            demoObject.style.animation = '';
+            demoObject.classList.remove('bounce-in', 'shake');
+        }
+        
+        // Add to cart buttons animation
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check mr-2"></i>افزوده شد!';
+                this.classList.remove('gradient-btn');
+                this.classList.add('bg-green-500', 'hover:bg-green-600');
+                
+                showSkillNotification('نمونه انیمیشن افزودن به سبد خرید فعال شد');
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.classList.add('gradient-btn');
+                    this.classList.remove('bg-green-500', 'hover:bg-green-600');
+                }, 2000);
+            });
+        });
+        
+        // Tooltip for product info buttons
+        const tooltipContainer = document.getElementById('tooltip-container');
+        const tooltipContent = document.getElementById('tooltip-content');
+        
+        document.querySelectorAll('.info-tooltip').forEach(btn => {
+            btn.addEventListener('mouseenter', function(e) {
+                const info = this.getAttribute('data-info');
+                tooltipContent.textContent = info;
+                tooltipContainer.classList.remove('hidden');
+                
+                const rect = this.getBoundingClientRect();
+                tooltipContainer.style.left = rect.left + 'px';
+                tooltipContainer.style.top = (rect.top - tooltipContainer.offsetHeight - 10) + 'px';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                tooltipContainer.classList.add('hidden');
+            });
+        });
+        
+        // Notification Function
+        function showSkillNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 left-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-xl shadow-lg z-50 transform -translate-x-full bounce-in';
+            notification.textContent = message;
+            notification.style.transition = 'transform 0.3s ease';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(-100%)';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>در حال ارسال...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>ارسال شد!';
+                
+                showSkillNotification('پیام شما با موفقیت ارسال شد! به زودی با شما تماس می‌گیرم.');
+                
+                // Reset form
+                this.reset();
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 3000);
+            }, 2000);
+        });
+        
+        // Product card hover effects
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+        
+        // Initialize floating animations for specific elements
+        document.querySelectorAll('.floating').forEach((el, index) => {
+            el.style.animationDelay = `${index * 0.5}s`;
+        });
+    </script>
+</body>
+</html>
